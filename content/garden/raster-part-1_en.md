@@ -52,7 +52,6 @@ If you needed to draw something, you had to use the characters themselves. That'
    ||:    :||
    ||:    :||
    ||:    :||
-   ||:    :||
    || `..' ||
    ( | || | )
     \| || |/
