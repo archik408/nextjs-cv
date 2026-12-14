@@ -2,7 +2,7 @@
 title: Растр снова в моде. Часть 1: Как картинки попали в компьютер
 description: Историческое инженерное эссе о растровых изображениях. В первой части — видеоадаптеры, устройство пикселя и первые форматы PCX, BMP, PICT и TIFF.
 date: 2026-12-13
-tags: [graphics, history, web]
+tags: [graphics, images, history, web]
 shelf: thinking
 ---
 

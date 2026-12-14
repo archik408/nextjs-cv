@@ -2,7 +2,7 @@
 title: Растр снова в моде. Часть 2: GIF, JPEG и PNG
 description: Историческое инженерное эссе о растровых изображениях. Во второй части — как GIF, JPEG и PNG разделили между собой веб, чем сжатие с потерями отличается от сжатия без потерь и при чём тут патентные войны.
 date: 2026-12-13
-tags: [graphics, history, web]
+tags: [graphics, images, history, web]
 shelf: thinking
 ---
 
