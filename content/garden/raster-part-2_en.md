@@ -10,7 +10,7 @@ shelf: thinking
 > [Raster is back in fashion. Part 1: How pictures got into the computer](/garden/raster-part-1_en)
 > Raster is back in fashion. Part 2: GIF, JPEG and PNG
 > [TODO] Raster is back in fashion. Part 3: Scaling, vector and SVG
-> [TODO] Raster is back in fashion. Part 4: New formats and generative AI
+> [TODO] Raster is back in fashion. Part 4: UI, new formats and generative AI
 
 ## GIF and the early web
 

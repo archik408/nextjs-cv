@@ -10,7 +10,7 @@ shelf: thinking
 > Raster is back in fashion. Part 1: How pictures got into the computer
 > [Raster is back in fashion. Part 2: GIF, JPEG and PNG](/garden/raster-part-2_en)
 > [TODO] Raster is back in fashion. Part 3: Scaling, vector and SVG
-> [TODO] Raster is back in fashion. Part 4: New formats and generative AI
+> [TODO] Raster is back in fashion. Part 4: UI, new formats and generative AI
 
 Recently, in the product I work on, we completely refreshed our illustrations and graphics. Not a single large picture in SVG format is left (well, except for the icons). As part of a redesign and the move to our own color theme for the design system, we replaced it all with raster images. It makes sense: AI has touched more than just development. Designers aren't far behind either — diffusion models let them experiment with images more boldly.
 
