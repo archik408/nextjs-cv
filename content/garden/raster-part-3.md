@@ -1,7 +1,7 @@
 ---
 title: Растр снова в моде. Часть 3: Масштабирование, вектор и SVG
 description: Историческое инженерное эссе о растровых изображениях. В третьей части — почему растровую картинку нельзя просто растянуть, чем плотность пикселей отличается от разрешения и как векторная графика, SVG и Flash ответили на этот вызов.
-date: 2026-12-13
+date: 2026-12-20
 tags: [graphics, history, web]
 shelf: thinking
 ---
@@ -229,6 +229,49 @@ _Один и тот же логотип в растре и в векторе: с
 
 Flash стал очень популярен для создания мультфильмов, а встроенный язык ActionScript позволил делать на нём ещё и игры. Flash Player почти сразу вышел в виде плагина для браузеров, так что анимации, графику и игры можно было запускать прямо на странице. К концу десятилетия такую интеграцию поддерживали почти все браузеры. Вся логика умещалось в **SWF** (Shockwave Flash, впоследствии Small Web Format) — формат файла для флеш-анимации, векторной графики, видео и аудио в сети, которую мог воспроизвести Flash-плеер.
 
+SWF файлы были бинарными контейнерами, в которые компилировался и собирался ActionScript-код:
+
+```javascript
+// Кадр 1
+var bg:MovieClip = createEmptyMovieClip("bg", 1);
+bg.beginFill(0x0000FF);
+bg.moveTo(0, 0);
+bg.lineTo(550, 0);
+bg.lineTo(550, 550);
+bg.lineTo(0, 550);
+bg.lineTo(0, 0);
+bg.endFill();
+
+var circle:MovieClip = createEmptyMovieClip("circle", 2);
+circle.lineStyle(2, 0x000000);
+circle.beginFill(0xFF0000);
+circle.moveTo(375, 275);
+circle.curveTo(375, 330, 275, 330);
+circle.curveTo(175, 330, 175, 275);
+circle.curveTo(175, 220, 275, 220);
+circle.curveTo(375, 220, 375, 275);
+circle.endFill();
+```
+
+Чуть позже благодаря Apache Flex появилась возможность описывать декларативно векторный рисунок, через язык **MXML** (Macromedia FleX Markup Language), но логика все равно сохранялась в ActionScript-коде:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009"
+               xmlns:s="library://ns.adobe.com/flex/spark"
+               width="550" height="550">
+    <s:Group>
+        <s:Rect width="550" height="550">
+            <s:fill><s:SolidColor color="0x0000FF"/></s:fill>
+        </s:Rect>
+        <s:Ellipse x="175" y="175" width="200" height="200">
+            <s:fill><s:SolidColor color="0xFF0000"/></s:fill>
+            <s:stroke><s:SolidColorStroke color="0x000000" weight="2"/></s:stroke>
+        </s:Ellipse>
+    </s:Group>
+</s:Application>
+```
+
 ![Macromedia Flash 5: when browser intros looked like the future of the web](/garden/real-programmers-dont-use-ai/flash.webp)
 
 Долгое время Flash держал монополию на такой векторный интерактив. При этом в нём можно было смешивать и растровую графику — так появлялись игровые спрайты фотографического стиля.
@@ -262,3 +305,5 @@ SVG получил хорошую поддержку во всех браузе�
 Возможность встраивать SVG-код как валидный HTML-код внутрь веб-документа и свободно работать с элементами прямо в JavaScript сделала всю эту нативную связку веб-стандартов мощнейшим и доминирующим инструментом веб-разработчиков.
 
 Уже на базе этого фундамента позже появились современные инструменты анимации вроде Framer Motion, GSAP (GreenSock Animation Platform) и Lottie.
+
+**В 4-й части рассматривается, как векторная графика стала доминировать в UI, появление новых растровых форматов, а также роль, которую в этом играет искусственный интеллект — скоро...**

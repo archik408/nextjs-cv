@@ -1,7 +1,7 @@
 ---
 title: Raster is back in fashion. Part 2: GIF, JPEG and PNG
 description: A historical engineering essay about raster images. Part two covers how GIF, JPEG and PNG divided the web between them, how lossy compression differs from lossless, and what the patent wars have to do with it.
-date: 2026-12-13
+date: 2026-12-14
 tags: [graphics, images, history, web]
 shelf: thinking
 ---
@@ -9,7 +9,7 @@ shelf: thinking
 > **This is part two of four:**
 > [Raster is back in fashion. Part 1: How pictures got into the computer](/garden/raster-part-1_en)
 > Raster is back in fashion. Part 2: GIF, JPEG and PNG
-> [TODO] Raster is back in fashion. Part 3: Scaling, vector and SVG
+> [Raster is back in fashion. Part 3: Scaling, vector and SVG](/garden/raster-part-3_en)
 > [TODO] Raster is back in fashion. Part 4: UI, new formats and generative AI
 
 ## GIF and the early web
@@ -252,7 +252,7 @@ In my entire career as a web engineer I've never come across either MNG or APNG.
 
 ### Legacy
 
-Amusingly, the LZW patent didn't last long and expired in June 2003 — since then GIF has been completely free. And JPEG, PNG and GIF are still relevant and popular to this day.
+Amusingly, the LZW patent didn't last long and expired for USA in June 2003, after year for other countries — since 2006 GIF has been completely free. And JPEG, PNG and GIF are still relevant and popular to this day.
 
 GIF got a second life thanks to the Giphy project, social networks and messengers like Telegram. And PNG became the dominant format of the web: almost three quarters of all websites use it.
 
