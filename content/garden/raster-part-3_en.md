@@ -52,7 +52,7 @@ UpscaleData = [
 ]
 ```
 
-The empty cells need to be filled somehow, and the most logical thing is to take the values of the filled neighbors. This process is called **interpolation**. It's exactly what gives rise to the ugly artifacts of a small raster image stretched to a large size. On smooth transitions of halftones, the familiar banding appears — something like a square staircase. And where the transition is contrasting, at the edge of text for example, neighboring identical pixels merge into big squares — this is **pixelation**.
+The empty cells need to be filled somehow, and the most logical thing is to take the values of the filled neighbors. This process is called **interpolation**, and our first example is its simplest form, the **Nearest Neighbor** approach. It's exactly what gives rise to the ugly artifacts of a small raster image stretched to a large size. On smooth transitions of halftones, the familiar banding appears — something like a square staircase. And where the transition is contrasting, at the edge of text for example, neighboring identical pixels merge into big squares — this is **pixelation**.
 
 ![Two Preview windows side by side with a photo of a girl in a feathered hat: on the left the shot is greatly enlarged and has broken up into large square pixels, on the right is the original](/garden/raster/lenna-pixelisation.webp)
 
@@ -82,15 +82,25 @@ And what's amusing, the web, represented by the W3C, adopted exactly the same de
 
 For a long time, unlike resolution, density wasn't a problem for the raster. But in 2010 Apple changed everything: the iPhone 4 with its **Retina** screen and a density of 326 PPI gave birth to a new industry standard. High-density screens had existed before, but they weren't popular. And now, for a picture to be displayed beautifully, a large pixel matrix was needed not only on screens with a large resolution, but also on screens with a high density. Such high-density displays got the name **HiDPI** (High Dots Per Inch); for Apple, these displays were manufactured by Samsung, LG Display and Sharp, which had their own product lines. The companies started to mimic one another, and the popularity of HiDPI grew; with smartphones, even at a low resolution, HiDPI screens demanded higher-quality images.
 
-### Bicubic interpolation
+### Bilinear interpolation
 
-People tried to solve these scaling problems in different ways. One of the ways is **bicubic interpolation**. If any of the colleagues I pestered with the question of what bicubic interpolation is are reading this text — here it is, the moment when I finally tell it myself. Many years ago it was my favorite question for putting a smart person at work in an awkward position and making it look as if I was smarter than them in something. I myself learned this term from a Photoshop tutorial video that talked about the blur filter.
+People tried to solve these scaling problems in different ways. One of the ways is **bilinear interpolation**. If any of the colleagues I pestered with the question of what bicubic interpolation is are reading this text — here it is, the moment when I finally tell it myself. Many years ago it was my favorite question for putting a smart person at work in an awkward position and making it look as if I was smarter than them in something. I myself learned this term from a Photoshop tutorial video that talked about the blur filter.
 
-As a matter of fact, bicubic interpolation is precisely the blur effect! It's the same interpolation I wrote about above: we're likewise trying to stretch the small raster grid over a large one, but we fill the gaps more sensibly — with a smooth halftone transition rather than with the neighbors' colors — and, as it were, smooth out the banding and pixelation. The little squares are still there, but they're less noticeable, and you have to really peer into the picture to make them out, while the picture itself seems a bit blurred. But more often than not this is better than harsh transitions.
+As a matter of fact, bilinear interpolation is precisely the blur effect! It's the same interpolation I wrote about above: we're likewise trying to stretch the small raster grid over a large one, but we fill the gaps more sensibly — with a smooth halftone transition rather than with the neighbors' colors — and, as it were, smooth out the banding and pixelation. The little squares are still there, but they're less noticeable, and you have to really peer into the picture to make them out, while the picture itself seems a bit blurred. But more often than not this is better than harsh transitions. And that very **bicubic interpolation** develops the idea of bilinear: it also fills the gaps with smooth transitions, but preserves contrast better, so the blur is not as noticeable.
 
 ![A page with a photo of motorcycle racers at the start: a fragment with a gloved hand on the handlebar is outlined with a red frame, on the right the same fragment is enlarged many times over — smooth, but blurry](/garden/raster/bicubic-interpolation.webp)
 
-_On the right — the fragment of the shot from the red frame, enlarged with bicubic interpolation: the little squares are almost invisible, but the picture has blurred._
+_On the right — the fragment of the shot from the red frame, enlarged with bilinear interpolation: the little squares are almost invisible, but the picture has blurred._
+
+In fact, on the web, you can even control this behavior using CSS:
+
+```css
+// the browser decides which interpolation method to use (typically bilinear or bicubic)
+image-rendering: auto;
+
+// forces the use of the nearest-neighbor method (useful for pixel art and QR codes)
+image-rendering: pixelated;
+```
 
 ### A picture of the right size for every screen
 
@@ -296,7 +306,7 @@ It can definitely be said that this technology is now dead forever, and native w
 
 At various times, attempts were made to push Flash aside: Microsoft with its Silverlight on the .NET platform, Sun with JavaFX (after the acquisition of Sun, development was continued by Oracle), and before that — the technology of Java applets. But for a long time no one could so much as partially outdo its popularity. The trouble was elsewhere: Flash Player had a multitude of problems, above all with security — vulnerabilities were found regularly. And the technology itself never became part of the browsers and always lived in the form of a separate player that had to be installed. Nevertheless, the monstrous amount of interactive content created with it kept Flash afloat right up to 2020, although the decline had begun much earlier.
 
-In 2014 HTML5 finally received the status of a W3C Recommendation, and as part of it **Canvas API** was standardized — a powerful modern tool for built-in work with graphics right in the browser, without additional plugins and integrations. The **HTMLMediaElement** interface with the `<video>` and `<audio>` tags was called upon to replace the zoo of flash players for multimedia. Almost everything Flash was used for could now be replaced by the trio of HTML, CSS and JavaScript. And in 2016 the SVG 2 specification came out, supplementing the previous standards, including SVG Tiny for mobile devices.
+In 2014 HTML5 finally received the status of a W3C Recommendation, and as part of it **Canvas API** was standardized — a powerful modern tool for built-in work with graphics right in the browser, without additional plugins and integrations. The **HTMLMediaElement** interface with the `<video>` and `<audio>` tags was called upon to replace the zoo of flash players for multimedia. Almost everything Flash was used for could now be replaced by the trio of HTML, CSS and JavaScript. And in 2016 SVG 2 came out as a W3C Candidate Recommendation, supplementing the previous standards, including SVG Tiny for mobile devices.
 
 Back then I really sensed that incredible opportunities were opening up for web technologies: around the same time the notion of "frontend" was born, complex "fat" clients in the form of **SPA** applications (Single Page Application) began to appear, along with the first frontend frameworks. For myself I definitely decided to dive headfirst into exactly what happens in the web on the browser side, and forever forgot how to write server-side code in Java.
 

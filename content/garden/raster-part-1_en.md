@@ -124,7 +124,7 @@ CGABrownPixel = (0, 1, 1, 0) // brown 🟤
 CGAWhitePixel = (1, 1, 1, 1) // white ⚪
 ```
 
-In EGA the familiar RGB channels already appeared, but only 2 bits were allocated per channel: each could take just four values, from 0 to 3, which gave 64 colors in total, of which only 16 could be on screen at the same time. In VGA there were already 6 bits per channel and values from 0 to 63 — more than 200 thousand colors.
+In EGA the familiar RGB channels already appeared, but only 2 bits were allocated per channel: each could take just four values, from 0 to 3, which gave 64 colors in total, of which only 16 could be on screen at the same time. In VGA there were already 6 bits per channel and values from 0 to 63 — more than 200 thousand colors. But despite that palette, due to hardware limitations, VGA could display a maximum of 256 colors on screen at the same time (in 320×200 mode) or 16 colors (in 640×480).
 
 ```text
 EGARedPixel   = (3, 0, 0)    // red 🔴
