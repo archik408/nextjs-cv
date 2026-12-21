@@ -24,6 +24,7 @@ const tools = [
   'Sentry',
   'Grafana',
   'cwebp',
+  'ImageMagick',
   'GitLab',
 ];
 

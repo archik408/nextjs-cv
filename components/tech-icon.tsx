@@ -988,6 +988,7 @@ export function TechIcon({ name, size = 20 }: TechIconProps) {
       </svg>
     ),
     ZCode: <RasterTechIcon src="/icons/zcode.webp" size={size} />,
+    ImageMagick: <RasterTechIcon src="/icons/imagemagick.webp" size={size} />,
     GitLab: (
       <svg
         width={size}
