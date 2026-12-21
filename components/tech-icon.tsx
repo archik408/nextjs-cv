@@ -1,6 +1,13 @@
 'use client';
 
+import Image from 'next/image';
 import React from 'react';
+
+function RasterTechIcon({ src, size }: { src: string; size: number }) {
+  return (
+    <Image src={src} alt="" width={size} height={size} className="h-full w-full object-contain" />
+  );
+}
 
 interface TechIconProps {
   name: string;
@@ -919,33 +926,7 @@ export function TechIcon({ name, size = 20 }: TechIconProps) {
         <span className="text-white font-bold text-xs">F</span>
       </div>
     ),
-    'React DevTools': (
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-        <title>React.js Logo</title>
-        <circle cx="12" cy="12" r="2" fill="#61DAFB" />
-        <ellipse cx="12" cy="12" rx="8" ry="3" stroke="#61DAFB" strokeWidth="1.5" fill="none" />
-        <ellipse
-          cx="12"
-          cy="12"
-          rx="8"
-          ry="3"
-          stroke="#61DAFB"
-          strokeWidth="1.5"
-          fill="none"
-          transform="rotate(60 12 12)"
-        />
-        <ellipse
-          cx="12"
-          cy="12"
-          rx="8"
-          ry="3"
-          stroke="#61DAFB"
-          strokeWidth="1.5"
-          fill="none"
-          transform="rotate(-60 12 12)"
-        />
-      </svg>
-    ),
+    Grafana: <RasterTechIcon src="/icons/grafana.webp" size={size} />,
     'Redux DevTools': (
       <div
         className={`bg-purple-500 rounded flex items-center justify-center`}
@@ -962,14 +943,14 @@ export function TechIcon({ name, size = 20 }: TechIconProps) {
         <span className="text-white font-bold text-xs">M</span>
       </div>
     ),
-    'Cursor AI': (
+    'Grok Build': (
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 49 56"
         width={size}
         height={size}
         role="img"
-        aria-label="Cursor"
+        aria-label="Grok Build"
         aria-hidden="true"
       >
         <path
@@ -990,41 +971,24 @@ export function TechIcon({ name, size = 20 }: TechIconProps) {
         <path d="M15.769 0h.162c.13 1.606-.483 2.806-1.228 3.675-.731.863-1.732 1.7-3.351 1.573-.108-1.583.506-2.694 1.25-3.561C13.292.879 14.557.16 15.769 0m4.901 16.716v.045c-.455 1.378-1.104 2.559-1.896 3.655-.723.995-1.609 2.334-3.191 2.334-1.367 0-2.275-.879-3.676-.903-1.482-.024-2.297.735-3.652.926h-.462c-.995-.144-1.798-.932-2.383-1.642-1.725-2.098-3.058-4.808-3.306-8.276v-1.019c.105-2.482 1.311-4.5 2.914-5.478.846-.52 2.009-.963 3.304-.765.555.086 1.122.276 1.619.464.471.181 1.06.502 1.618.485.378-.011.754-.208 1.135-.347 1.116-.403 2.21-.865 3.652-.648 1.733.262 2.963 1.032 3.723 2.22-1.466.933-2.625 2.339-2.427 4.74.176 2.181 1.444 3.457 3.028 4.209" />
       </svg>
     ),
-    'SVGO/ImageOptim': (
+    cwebp: (
       <svg
         width={size}
         height={size}
-        viewBox="0 0 1024 1024"
+        viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="icon"
+        aria-hidden="true"
       >
-        <path
-          fill="#a7b8c6"
-          d="M910.4 843.8H174.6c-27.4 0-49.7-22.3-49.7-49.7V298.2c0-27.4 22.3-49.7 49.7-49.7h735.8c27.4 0 49.7 22.3 49.7 49.7v495.9c0 27.4-22.3 49.7-49.7 49.7"
-        />
-        <path
-          fill="#fff"
-          d="M272.1 193.8H118.7c-22.8 0-41.2 18.5-41.2 41.2v512.7c0 22.8 18.5 41.2 41.2 41.2h752.7c22.8 0 41.2-18.5 41.2-41.2V235c0-22.8-18.5-41.2-41.2-41.2z"
-        />
-        <path
-          fill="#3e3a39"
-          d="M871.4 802.5H118.7c-30.2 0-54.8-24.6-54.8-54.8V235c0-30.2 24.6-54.8 54.8-54.8h752.7c30.2 0 54.8 24.6 54.8 54.8v512.7c0 30.3-24.6 54.8-54.8 54.8M118.7 207.3c-15.3 0-27.7 12.4-27.7 27.7v512.7c0 15.3 12.4 27.7 27.7 27.7h752.7c15.3 0 27.7-12.4 27.7-27.7V235c0-15.3-12.4-27.7-27.7-27.7z"
-        />
-        <path
-          fill="#95d4eb"
-          d="M302.8 246.7H170.5c-19.6 0-35.6 13.6-35.6 30.3v376.5c0 16.7 15.9 30.3 35.6 30.3h649.1c19.6 0 35.6-13.6 35.6-30.3V277c0-16.7-15.9-30.3-35.6-30.3z"
-        />
-        <path fill="#75bfab" d="M430.8 683.8 230.3 483.3 135 578.6v105.2z" />
-        <path fill="#f9f5b1" d="M275.6 394.3a98.8 98.8 0 1 0 197.6 0 98.8 98.8 0 1 0-197.6 0" />
-        <path fill="#57b79c" d="M855.1 630 551.5 326.4 194.3 683.7h660.8z" />
-        <path fill="#75bfab" d="m855.1 521.8-83-83-245 245h328z" />
-        <path
-          fill="#3e3a39"
-          d="M709.9 743.8h-33.1c-.8 0-1.5-.7-1.5-1.5v-33.1c0-.8.7-1.5 1.5-1.5h33.1c.8 0 1.5.7 1.5 1.5v33.1c0 .9-.7 1.5-1.5 1.5m64.3 0h-33.1c-.8 0-1.5-.7-1.5-1.5v-33.1c0-.8.7-1.5 1.5-1.5h33.1c.8 0 1.5.7 1.5 1.5v33.1c0 .9-.6 1.5-1.5 1.5m64.4 0h-33.1c-.8 0-1.5-.7-1.5-1.5v-33.1c0-.8.7-1.5 1.5-1.5h33.1c.8 0 1.5.7 1.5 1.5v33.1c0 .9-.7 1.5-1.5 1.5"
-        />
+        <title>cwebp</title>
+        <rect x="2" y="6.5" width="20" height="13.5" rx="2.4" fill="#7AC70C" />
+        <path d="M8.2 6.5 9.6 3.8h4.2l1.2 2.7" fill="#5EA308" />
+        <circle cx="18.2" cy="4.6" r="2.1" fill="#F5D000" />
+        <ellipse cx="12" cy="13.2" rx="3.4" ry="2.5" fill="#fff" />
       </svg>
     ),
+    ZCode: <RasterTechIcon src="/icons/zcode.webp" size={size} />,
+    ImageMagick: <RasterTechIcon src="/icons/imagemagick.webp" size={size} />,
     GitLab: (
       <svg
         width={size}
