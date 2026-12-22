@@ -12,7 +12,8 @@ const tools = [
   'Thunderobot Mini LED',
   'Barner Eyewear',
   'WebStorm',
-  'Cursor AI',
+  'Grok Build',
+  'ZCode',
   'Chrome DevTools',
   'VoiceOver',
   'Deque axe',
@@ -21,8 +22,9 @@ const tools = [
   'Git',
   'Postman',
   'Sentry',
-  'React DevTools',
-  'SVGO/ImageOptim',
+  'Grafana',
+  'cwebp',
+  'ImageMagick',
   'GitLab',
 ];
 
@@ -54,28 +56,25 @@ export function ToolsSection() {
           <p className="text-base text-gray-600 dark:text-gray-300">{t.mySetupDescription}</p>
         </div>
 
-        <div
-          className="flex flex-wrap justify-center gap-3"
-          role="list"
-          aria-label={t.mySetupDescription}
-        >
+        <ul className="flex flex-wrap justify-center gap-3" aria-label={t.mySetupDescription}>
           {tools.map((tool) => (
-            <button
-              key={tool}
-              onClick={() => handleToolClick(tool)}
-              className="group flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 transition-all duration-200 hover:border-blue-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-800 dark:hover:border-blue-600"
-              aria-label={`${t.searchFor} ${tool} ${t.onGoogle}`}
-              role="listitem"
-            >
-              <div className="h-5 w-5 shrink-0" aria-hidden="true">
-                <TechIcon name={tool} size={20} />
-              </div>
-              <span className="text-sm font-medium text-gray-700 transition-colors duration-200 group-hover:text-blue-600 dark:text-gray-300 dark:group-hover:text-blue-400">
-                {tool}
-              </span>
-            </button>
+            <li key={tool}>
+              <button
+                type="button"
+                onClick={() => handleToolClick(tool)}
+                className="group flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 transition-all duration-200 hover:border-blue-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-800 dark:hover:border-blue-600"
+                aria-label={`${t.searchFor} ${tool} ${t.onGoogle}`}
+              >
+                <div className="h-5 w-5 shrink-0" aria-hidden="true">
+                  <TechIcon name={tool} size={20} />
+                </div>
+                <span className="text-sm font-medium text-gray-700 transition-colors duration-200 group-hover:text-blue-600 dark:text-gray-300 dark:group-hover:text-blue-400">
+                  {tool}
+                </span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
