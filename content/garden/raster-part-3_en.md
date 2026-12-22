@@ -98,7 +98,10 @@ In fact, on the web, you can even control this behavior using CSS:
 // the browser decides which interpolation method to use (typically bilinear or bicubic)
 image-rendering: auto;
 
-// forces the use of the nearest-neighbor method (useful for pixel art and QR codes)
+// forces the use of the nearest-neighbor interpolation method (can be useful for pixel art and QR codes)
+image-rendering: crisp-edges;
+
+// combines interpolation methods: applies blurring at smaller scales and switches to nearest-neighbor interpolation at larger scales
 image-rendering: pixelated;
 ```
 
